@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base RAG Agent</title>
+</head>
+<body>
+    <h1>Knowledge Base / RAG Agent</h1>
+    <p>Ask a question about the documents in the knowledge_base folder.</p>
+
+    <form method="post" action="/">
+        <label for="question">Your question</label><br>
+        <textarea id="question" name="question" rows="4" cols="70"
+                  placeholder="Example: What is the leave policy?">{{ question }}</textarea><br><br>
+        <button type="submit">Ask</button>
+    </form>
+
+    {% if error %}
+        <h2>Error</h2>
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if answer %}
+        <h2>Answer</h2>
+        <p style="white-space: pre-wrap;">{{ answer }}</p>
+        {% if sources %}
+            <h3>Retrieved source files</h3>
+            <ul>
+                {% for source in sources %}
+                    <li>{{ source }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
